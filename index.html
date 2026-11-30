@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Городской шахматный клуб — Омск</title>
+<meta name="description" content="Омский городской шахматный клуб: турниры, результаты, рейтинги, история омских шахмат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1115; --ink2:#171a21; --ink3:#232733;
+  --paper:#f6f2ea; --paper2:#ece5d8;
+  --gold:#c9a45c; --gold2:#e3c789;
+  --text:#e9e6df; --muted:#9aa0ad; --line:rgba(255,255,255,.08);
+  --r:18px;
+  --sq: 56px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:60px}
+body{background:var(--ink);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s}
+.btn-gold{background:var(--gold);color:#16130c}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* header */
+.concept{position:fixed;inset:auto 0 0 0;z-index:60;background:var(--gold);color:#16130c;font-size:13px;font-weight:600;text-align:center;padding:8px 16px;line-height:1.35}
+.concept a{text-decoration:underline}
+footer{padding-bottom:80px!important}
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(15,17,21,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.15}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:#16130c;font-size:26px}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:600}
+.menu a{color:#cfd2d9;transition:.2s}
+.menu a:hover{color:var(--gold2)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(900px 500px at 75% 40%, rgba(201,164,92,.18), transparent 60%),
+   linear-gradient(180deg, rgba(15,17,21,0) 60%, var(--ink));}
+.board{position:absolute;right:-120px;top:50%;transform:translateY(-50%) rotate(-12deg);
+  width:640px;height:640px;opacity:.16;
+  background:conic-gradient(var(--paper) 25%, transparent 0 50%, var(--paper) 0 75%, transparent 0) 0 0/160px 160px;
+  border-radius:24px;mask-image:radial-gradient(circle at center, #000 40%, transparent 72%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,86px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:19px;color:#bfc3cc;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-card{background:linear-gradient(160deg,var(--ink3),var(--ink2));border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero-card img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-card .cap{padding:16px 8px 6px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.hero-card .cap b{font-family:"Playfair Display";font-size:20px;line-height:1.2}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(201,164,92,.14);color:var(--gold2);white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:36px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.facts div b{display:block;font-family:"Playfair Display";font-size:34px;color:var(--paper)}
+.facts div span{color:var(--muted);font-size:14px}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.head h2{font-size:clamp(34px,4.4vw,54px);margin-top:12px}
+.head p{color:var(--muted);max-width:460px}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:rgba(201,164,92,.4)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--ink3)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px;line-height:1.25}
+.card .meta{color:var(--muted);font-size:13px;margin-top:auto;display:flex;justify-content:space-between}
+.card .meta span:last-child{color:var(--gold)}
+.news .card.big{grid-column:span 2;grid-row:span 2}
+.news .card.big .ph{aspect-ratio:16/10}
+.news .card.big h3{font-size:30px}
+
+/* series */
+.light{background:var(--paper);color:#1b1d22}
+.light .head p{color:#6b6458}
+.light .eyebrow{color:#9a7630}
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.s-card{border-radius:var(--r);padding:28px 24px;background:#fff;border:1px solid var(--paper2);display:flex;flex-direction:column;gap:14px;min-height:300px;transition:.3s;position:relative;overflow:hidden}
+.s-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(60,45,10,.35)}
+.s-card .ic{font-size:40px;line-height:1}
+.s-card h3{font-size:23px}
+.s-card p{font-size:14.5px;color:#5d584f}
+.s-card .stages{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.s-card .stages i{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--paper);color:#6b5520}
+.s-card.dark{background:var(--ink);color:var(--text);border-color:var(--ink)}
+.s-card.dark p{color:#aab0bb}
+.s-card.dark .stages i{background:var(--ink3);color:var(--gold2)}
+
+/* results */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{font:600 14px Manrope;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#cfd2d9;cursor:pointer;transition:.2s}
+.tabs button.on,.tabs button:hover{background:var(--gold);border-color:var(--gold);color:#16130c}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.res{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:var(--ink2);border:1px solid var(--line);transition:.2s}
+.res:hover{border-color:var(--gold);background:var(--ink3)}
+.res .d{flex:none;width:62px;text-align:center;font-weight:700;font-size:13px;color:var(--gold2);line-height:1.2}
+.res .d b{display:block;font-family:"Playfair Display";font-size:24px;color:var(--paper)}
+.res .t{flex:1;font-weight:600;font-size:15px;line-height:1.35}
+.res .t small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:3px}
+.res .ar{color:var(--muted);font-size:20px;transition:.2s}
+.res:hover .ar{color:var(--gold);transform:translateX(4px)}
+.res.hide{display:none}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.gallery a{border-radius:14px;overflow:hidden;position:relative}
+.gallery a img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gallery a:hover img{transform:scale(1.07)}
+.gallery a:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery a:nth-child(6){grid-column:span 2}
+
+/* knowledge */
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.k{padding:34px 30px;border-radius:var(--r);border:1px solid var(--paper2);background:#fff;display:flex;flex-direction:column;gap:14px}
+.k h3{font-size:26px}
+.k ul{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:14.5px}
+.k li a{display:block;padding:9px 0;border-bottom:1px solid var(--paper2);color:#33312c;transition:.2s}
+.k li a:hover{color:#9a7630;padding-left:6px}
+.k .more{margin-top:auto;font-weight:700;color:#9a7630;font-size:14px}
+
+/* archive */
+.years{display:flex;flex-wrap:wrap;gap:10px}
+.years a{padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-family:"Playfair Display";font-size:20px;font-weight:700;transition:.2s}
+.years a:hover{background:var(--gold);color:#16130c;border-color:var(--gold)}
+
+/* join + contacts */
+.join{border-radius:32px;padding:64px;background:
+ linear-gradient(120deg, rgba(15,17,21,.94), rgba(15,17,21,.75)),
+ url(img/2026_10_04-3.jpg) center/cover;
+ display:grid;grid-template-columns:1.1fr .9fr;gap:50px;border:1px solid var(--line)}
+.join h2{font-size:clamp(32px,4vw,50px);margin:14px 0 18px}
+.join p{color:#bfc3cc}
+.socials{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.contacts{display:flex;flex-direction:column;gap:14px}
+.ci{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ci .i{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(201,164,92,.15);display:grid;place-items:center;font-size:19px}
+.ci small{display:block;color:var(--muted);font-size:12.5px}
+.ci b{font-weight:600}
+.ci a:hover{color:var(--gold2)}
+
+footer{padding:60px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.foot h4{color:var(--text);font-size:14px;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.foot a:hover{color:var(--gold2)}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,9,12,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:30px}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:min(1400px,100%);border-radius:12px;background:#fff}
+.lb button{position:absolute;top:20px;right:24px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-grid,.join{grid-template-columns:1fr}
+  .series{grid-template-columns:repeat(2,1fr)}
+  .news{grid-template-columns:1fr 1fr}
+  .know{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  header.menu-open{background:var(--ink)}
+  section{padding:76px 0}
+  .hero{padding-top:110px}
+  .board{width:420px;height:420px;right:-180px;opacity:.1}
+  .news,.series,.results{grid-template-columns:1fr}
+  .news .card.big{grid-column:auto;grid-row:auto}
+  .news .card.big h3{font-size:24px}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+  .gallery a:nth-child(6){grid-column:auto}
+  .join{padding:34px 22px;border-radius:24px}
+  .foot{grid-template-columns:1fr}
+  .facts{gap:24px}
+  .s-card{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<div class="concept">Концепт редизайна сайта chessclub.org.ru — не официальный сайт клуба. Актуальная информация: <a href="http://chessclub.org.ru/">chessclub.org.ru</a></div>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="logo-mark">♞</span><span>Шахматный клуб<small>МУ «Городской шахматный клуб», Омск</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#news">Новости</a>
+      <a href="#series">Турниры</a>
+      <a href="#results">Результаты</a>
+      <a href="#know">История</a>
+      <a href="#photo">Фото</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="board"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Омск · архив турниров с 2004 года</div>
+      <h1>Шахматная жизнь<br>Омска — <em>в одном месте</em></h1>
+      <p class="lead">Турниры выходного дня, кубки города, чемпионаты области и рейтинги омских шахматистов. Приходите играть — или следите за результатами здесь.</p>
+      <div class="hero-cta">
+        <a href="#series" class="btn btn-gold">Ближайшие турниры →</a>
+        <a href="#results" class="btn btn-ghost">Таблицы 2026</a>
+      </div>
+      <div class="facts">
+        <div><b>2</b><span>площадки: Дмитриева и Масленникова</span></div>
+        <div><b>22</b><span>года архива соревнований</span></div>
+        <div><b>40+</b><span>турниров в 2026 году</span></div>
+      </div>
+    </div>
+    <a class="hero-card reveal" href="#news">
+      <img src="img/2026_11_22-1.jpg" alt="Финал чемпионата Омской области среди сельских шахматистов">
+      <div class="cap"><b>Финалы чемпионата области среди сельских шахматистов</b><span class="tag">20–22 ноября</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Последние события</div><h2>Новости клуба</h2></div>
+      <p>Итоги турниров с фотографиями и турнирными таблицами. Нажмите на карточку, чтобы открыть таблицу.</p>
+    </div>
+    <div class="news">
+      <article class="card big reveal" data-img="img/2026_11_20-22-final-men.png">
+        <div class="ph"><img src="img/2026_11_22-3.jpg" alt=""></div>
+        <div class="bd"><span class="tag" style="align-self:flex-start">Чемпионат области</span>
+          <h3>Финалы чемпионата Омской области среди сельских шахматистов</h3>
+          <p style="color:var(--muted)">Мужчины, женщины, юноши и девушки — итоговые таблицы всех трёх финалов.</p>
+          <div class="meta"><span>Ноябрь 2026</span><span>Таблица →</span></div></div>
+      </article>
+      <article class="card reveal" data-img="img/Omsk_obl_ch_w_2026.png">
+        <div class="ph"><img src="img/Omsk_obl_ch_w_2026-2.jpg" alt=""></div>
+        <div class="bd"><h3>Чемпионат области по шахматам среди женщин</h3><div class="meta"><span>2026</span><span>Таблица →</span></div></div>
+      </article>
+      <article class="card reveal" data-img="img/Omsk_obl_ch_blitz_2026.png">
+        <div class="ph"><img src="img/2026_10_18-2.jpg" alt=""></div>
+        <div class="bd"><h3>Первенство Омской области по блицу</h3><div class="meta"><span>Октябрь 2026</span><span>Таблица →</span></div></div>
+      </article>
+      <article class="card reveal" data-img="img/Stroibeton_final_2026_10_03-04.png">
+        <div class="ph"><img src="img/2026_10_04-1.jpg" alt=""></div>
+        <div class="bd"><h3>Финал Кубка города по быстрым шахматам, Гран-при «Стройбетон»</h3><div class="meta"><span>Октябрь 2026</span><span>Таблица →</span></div></div>
+      </article>
+      <article class="card reveal" data-img="img/Stroibeton_final_b_2026_10_03.png">
+        <div class="ph"><img src="img/2026_10_03-2.jpg" alt=""></div>
+        <div class="bd"><h3>Финал B Кубка города по быстрым шахматам</h3><div class="meta"><span>Октябрь 2026</span><span>Таблица →</span></div></div>
+      </article>
+      <article class="card reveal" data-img="img/Omsk_obl_ch_w_aktiv_2026.png">
+        <div class="ph"><img src="img/Omsk_obl_ch_w_aktiv_2026-1.jpg" alt=""></div>
+        <div class="bd"><h3>Чемпионат области по быстрым шахматам среди женщин</h3><div class="meta"><span>2026</span><span>Таблица →</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES -->
+<section id="series" class="light">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Календарь сезона</div><h2>Турниры клуба</h2></div>
+      <p>Регулярные соревнования для всех уровней — от любителей до мастеров, от детей до ветеранов.</p>
+    </div>
+    <div class="series">
+      <div class="s-card dark reveal"><div class="ic">♟</div><h3>Турниры выходного дня</h3>
+        <p>Каждые выходные на двух площадках — ул. Дмитриева и ул. Масленникова. Лучший способ начать играть в клубе.</p>
+        <div class="stages"><i>Дмитриева</i><i>Масленникова</i><i>Сб / Вс</i></div></div>
+      <div class="s-card reveal"><div class="ic">♜</div><h3>Кубок города по быстрым шахматам</h3>
+        <p>Гран-при «Стройбетон»: семь этапов с июня по сентябрь, общий зачёт, финалы A и B.</p>
+        <div class="stages"><i>7 этапов</i><i>Финал</i><i>Финал B</i></div></div>
+      <div class="s-card reveal"><div class="ic">♝</div><h3>Кубок города по блицу</h3>
+        <p>Этапы — мемориалы омских шахматистов: Земерова, Сальникова, Варфоломеева, Воробьева. Финал — Мемориал Ракитянского.</p>
+        <div class="stages"><i>4 этапа</i><i>Финал</i><i>Массовый блиц</i></div></div>
+      <div class="s-card reveal"><div class="ic">♛</div><h3>Чемпионат области среди сельских шахматистов</h3>
+        <p>Четыре этапа с января по август и финалы для мужчин, женщин, юношей и девушек.</p>
+        <div class="stages"><i>4 этапа</i><i>Общий зачёт</i><i>Финалы</i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Сезон 2026</div><h2>Таблицы соревнований</h2></div>
+      <p>Все итоговые таблицы сезона. Фильтруйте по серии турниров.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-f="all">Все</button>
+      <button data-f="rapid">Быстрые шахматы</button>
+      <button data-f="blitz">Блиц</button>
+      <button data-f="rural">Сельские</button>
+      <button data-f="weekend">Выходного дня</button>
+      <button data-f="other">Ветераны и мемориалы</button>
+    </div>
+    <div class="results" id="res"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="photo" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Фото</div><h2>За доской</h2></div>
+      <a class="btn btn-ghost" href="http://chessclub.org.ru/index.php?text=foto.html">Все фотоальбомы →</a>
+    </div>
+    <div class="gallery reveal" id="gal"></div>
+  </div>
+</section>
+
+<!-- KNOWLEDGE -->
+<section id="know" class="light">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Библиотека клуба</div><h2>История омских шахмат</h2></div>
+      <p>Архивные статьи, воспоминания и статистика чемпионатов — то, чего нет больше нигде.</p>
+    </div>
+    <div class="know">
+      <div class="k reveal"><div class="ic" style="font-size:34px">📜</div><h3>История</h3>
+        <ul>
+          <li><a href="http://chessclub.org.ru/index.php?text=history.html">Первенство г. Омска 1939 г.</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=history.html">XXVI первенство РСФСР, Куйбышев, 1970</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=history.html">Тарские шахматы и чемпионы Тары</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=history.html">Владимир Ермолович, Евгений Панов</a></li>
+        </ul><a class="more" href="http://chessclub.org.ru/index.php?text=history.html">Весь раздел →</a></div>
+      <div class="k reveal"><div class="ic" style="font-size:34px">✍️</div><h3>Статьи и воспоминания</h3>
+        <ul>
+          <li><a href="http://chessclub.org.ru/index.php?text=stat.html">А. С. Подкожурников об А. А. Авдееве</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=stat.html">А. С. Подкожурников об А. М. Пуртове</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=stat.html">Воспоминания об омских шахматах, ч. 2</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=stat.html">А. С. Подкожурников об А. В. Сальникове</a></li>
+        </ul><a class="more" href="http://chessclub.org.ru/index.php?text=stat.html">Все статьи →</a></div>
+      <div class="k reveal"><div class="ic" style="font-size:34px">📊</div><h3>Статистика и рейтинги</h3>
+        <ul>
+          <li><a href="http://chessclub.org.ru/index.php?text=ratings.html">Рейтинги ФШР и FIDE омских шахматистов</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=statistics.html">Чемпионаты г. Омска и г. Тары</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=statistics.html">Финалы праздников «Королева спорта»</a></li>
+          <li><a href="http://chessclub.org.ru/index.php?text=perepiska.html">Игра по переписке: «Кубок Иртыша»</a></li>
+        </ul><a class="more" href="http://chessclub.org.ru/index.php?text=ratings.html">Рейтинги →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section id="archive">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">Архив</div><h2>Соревнования прошлых лет</h2></div>
+      <p>Таблицы и фото всех турниров клуба начиная с 2004 года.</p>
+    </div>
+    <div class="years reveal" id="years"></div>
+  </div>
+</section>
+
+<!-- JOIN / CONTACTS -->
+<section id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="join reveal">
+      <div>
+        <div class="eyebrow">Присоединяйтесь</div>
+        <h2>Приходите играть в клуб</h2>
+        <p>Новости, турнирные таблицы и фотографии — также в группах клуба. Подписывайтесь, регистрируйтесь на турниры и участвуйте в шахматной жизни города и области.</p>
+        <div class="socials">
+          <a class="btn btn-gold" href="https://vk.com/club156013046" target="_blank" rel="noopener">ВКонтакте</a>
+          <a class="btn btn-ghost" href="https://ok.ru/group/70000001151228" target="_blank" rel="noopener">Одноклассники</a>
+        </div>
+      </div>
+      <div class="contacts">
+        <div class="ci"><div class="i">📍</div><div><small>Адрес</small><b><a href="https://yandex.ru/maps/?text=Омск,%20улица%20Дмитриева,%2011/7" target="_blank" rel="noopener">644074, г. Омск, ул. Дмитриева, 11/7</a></b></div></div>
+        <div class="ci"><div class="i">☎️</div><div><small>Телефон / факс</small><b><a href="tel:+73812765124">8 (3812) 76-51-24</a></b></div></div>
+        <div class="ci"><div class="i">✉️</div><div><small>E-mail</small><b><a href="mailto:chess_club@list.ru">chess_club@list.ru</a></b></div></div>
+        <div class="ci"><div class="i">♔</div><div><small>Директор клуба</small><b>Подкожурников Александр Сергеевич</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="logo" style="margin-bottom:16px"><span class="logo-mark">♞</span><span style="color:var(--text)">Шахматный клуб<small>МУ «Городской шахматный клуб»</small></span></a>
+        <p style="max-width:320px">Омский городской шахматный клуб: турниры, результаты и история омских шахмат.</p></div>
+      <div><h4>Разделы</h4><ul>
+        <li><a href="http://chessclub.org.ru/index.php?text=about.html">О клубе и планы работы</a></li>
+        <li><a href="http://chessclub.org.ru/index.php?text=sor.html">Архив соревнований</a></li>
+        <li><a href="http://chessclub.org.ru/index.php?text=perepiska.html">Игра по переписке</a></li>
+        <li><a href="http://chessclub.org.ru/index.php?text=ratings.html">Рейтинги</a></li></ul></div>
+      <div><h4>Партнёры и ссылки</h4><ul>
+        <li><a href="http://russiachess.org/" target="_blank" rel="noopener">Российская шахматная федерация</a></li>
+        <li><a href="http://www.admomsk.ru/web/guest/government/divisions/41/about" target="_blank" rel="noopener">Департамент по делам молодёжи, ФКиС г. Омска</a></li>
+        <li><a href="http://www.chesspro.ru/" target="_blank" rel="noopener">ChessPro</a></li>
+        <li><a href="http://www.chesszone.net.ru/" target="_blank" rel="noopener">Шахматная школа ChessZone</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© МУ «Городской шахматный клуб», Омск</span><span>Концепт редизайна · 2026</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button aria-label="Закрыть">×</button><img alt=""></div>
+
+<script>
+const B='img/';
+const R=[
+ ['22','ноя','Финал — мужчины','Чемпионат области среди сельских шахматистов','rural','2026_11_20-22-final-men.png'],
+ ['22','ноя','Финал — женщины','Чемпионат области среди сельских шахматистов','rural','2026_11_20-22-final-women.png'],
+ ['22','ноя','Финал — юноши и девушки','Чемпионат области среди сельских шахматистов','rural','2026_11_20-22-final-young.png'],
+ ['18','окт','Первенство Омской области по блицу','Областное первенство','blitz','Omsk_obl_ch_blitz_2026.png'],
+ ['04','окт','Финал Кубка города, Гран-при «Стройбетон»','Быстрые шахматы','rapid','Stroibeton_final_2026_10_03-04.png'],
+ ['03','окт','Финал B Кубка города, Гран-при «Стройбетон»','Быстрые шахматы','rapid','Stroibeton_final_b_2026_10_03.png'],
+ ['—','2026','Первенство Омской области среди женщин','Классические шахматы','other','Omsk_obl_ch_w_2026.png'],
+ ['—','2026','Первенство области по быстрым шахматам среди женщин','Быстрые шахматы','rapid','Omsk_obl_ch_w_aktiv_2026.png'],
+ ['06','сен','7 этап Кубка по быстрым шахматам','Гран-при «Стройбетон»','rapid',null],
+ ['16','авг','5 этап Кубка по быстрым шахматам','Гран-при «Стройбетон»','rapid',null],
+ ['14','авг','4 этап чемпионата среди сельских шахматистов','Мужчины, женщины, юноши, девушки, блиц','rural',null],
+ ['09','авг','Турнир выходного дня на Дмитриева','Площадка ул. Дмитриева','weekend',null],
+ ['—','авг','Турнир ветеранов, посвящённый Дню города','Ветераны','other',null],
+ ['25','июл','Турнир выходного дня на Дмитриева','Площадка ул. Дмитриева','weekend',null],
+ ['—','июл','Турнир памяти В. С. Позднякова','Мемориал','other',null],
+ ['11','июл','Турнир выходного дня на Масленникова','Площадка ул. Масленникова','weekend',null],
+ ['27','июн','Финал Кубка по блицу — Мемориал А. А. Ракитянского','Кубок города по блицу','blitz',null],
+ ['26','июн','Детский турнир памяти И. И. Голованя','Дети','other',null],
+ ['13','июн','Турнир памяти мастеров-наставников Л. А. Белова и Я. Д. Русакова','Мемориал','other',null],
+ ['07','июн','1 этап Кубка по быстрым шахматам','Гран-при «Стройбетон»','rapid','2026_06_07-Stroibeton.png'],
+ ['23','мая','4 этап Кубка по блицу — Мемориал В. С. Воробьева','Кубок города по блицу','blitz',null],
+ ['05','мая','3 этап Кубка по блицу — Мемориал Г. В. Варфоломеева','Кубок города по блицу','blitz',null],
+ ['12','апр','2 этап Кубка по блицу — Мемориал А. В. Сальникова','Кубок города по блицу','blitz',null],
+ ['04','апр','Мемориал геолога Николая Квасова','Мемориал','other',null],
+ ['01','мар','1 этап Кубка по блицу — Мемориал В. П. Земерова','Кубок города по блицу','blitz',null],
+ ['04','янв','1 этап чемпионата среди сельских шахматистов','Мужчины и женщины','rural',null],
+];
+const res=document.getElementById('res');
+res.innerHTML=R.map(r=>`<a class="res" data-c="${r[4]}" href="${r[5]?B+r[5]:'http://chessclub.org.ru/'}" ${r[5]?'data-lb':'target="_blank" rel="noopener"'}>
+ <div class="d"><b>${r[0]}</b>${r[1]}</div><div class="t">${r[2]}<small>${r[3]}</small></div><span class="ar">→</span></a>`).join('');
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  res.querySelectorAll('.res').forEach(x=>x.classList.toggle('hide',f!=='all'&&x.dataset.c!==f));
+};
+
+const G=['2026_11_22-1','2026_11_22-2','2026_10_18-3','2026_10_04-4','Omsk_obl_ch_w_2026-3','2026_10_03-4','2026_11_22-5','Omsk_obl_ch_w_aktiv_2026-3'];
+document.getElementById('gal').innerHTML=G.map(g=>`<a href="img/${g}.jpg" data-lb><img loading="lazy" src="img/${g}.jpg" alt=""></a>`).join('');
+
+const yrs=[];for(let y=2025;y>=2008;y--)yrs.push(y);yrs.push('2004–2007');
+document.getElementById('years').innerHTML=yrs.map(y=>`<a href="http://chessclub.org.ru/index.php?text=sor.html">${y}</a>`).join('');
+
+// lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-lb]'); const c=e.target.closest('.card[data-img]');
+  if(a){e.preventDefault();lbi.src=a.href;lb.classList.add('on')}
+  else if(c){lbi.src=c.dataset.img;lb.classList.add('on')}
+  else if(e.target===lb||e.target.tagName==='BUTTON'&&lb.contains(e.target)){lb.classList.remove('on')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+// header + menu
+const hdr=document.getElementById('hdr'),menu=document.getElementById('menu');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30),{passive:true});
+document.getElementById('burger').onclick=()=>{menu.classList.toggle('open');hdr.classList.toggle('menu-open')};
+menu.onclick=e=>{if(e.target.tagName==='A'){menu.classList.remove('open');hdr.classList.remove('menu-open')}};
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
